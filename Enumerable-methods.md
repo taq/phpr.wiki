@@ -217,3 +217,19 @@ array(3) {
   int(5)
 }
 ```
+
+## Inject
+
+Reduces collection values to a single result. Can have an initial value (after the function) and the function must have as parameters an `memo`, which will store the reduction value and a `value` where each element will be passed as an argument.
+
+```php
+$col = new PHPR\Collection([1, 2, 3, 4, 5]);
+echo "sum is ".$col->inject(function($memo, $value) { return $memo + $value; })."\n";
+echo "sum is ".$col->inject(function($memo, $value) { return $memo + $value; }, 10)."\n";
+```
+
+Output:
+```
+sum is 15
+sum is 25
+```
