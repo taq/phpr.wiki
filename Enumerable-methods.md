@@ -56,7 +56,7 @@ one is present in collection
 four is NOT present in collection
 ```
 
-## Sort
+## sort
 
 Sort the collection.
 
@@ -77,7 +77,7 @@ array(3) {
 }
 ```
 
-## Min and max
+## min and max
 
 Find the minimum and maximum values in the collection.
 
@@ -94,7 +94,7 @@ Min is one
 Max is two
 ```
 
-## Select
+## select
 
 Select the collection elements when the function returns true.
 
@@ -125,7 +125,7 @@ var_dump($filtered);
 ```
 Is returned one array with its index held as the same index as the original array, `2`. This can be confusing, because you have an one element array where you can reach the only element using 2! So, `select` delivers no surprises on the collection returned.
 
-## Map
+## map
 
 Transform collection elements with a function.
 
@@ -149,7 +149,7 @@ array(3) {
 }
 ```
 
-## All
+## all
 
 Check if all collection elements are true, applied to the function.
 
@@ -165,7 +165,7 @@ all elements are larger than 2 chars? YES
 all elements are larger than 3 chars? NO
 ```
 
-## Any
+## any
 
 Check if any collection element are true, applied to the function.
 
@@ -181,7 +181,7 @@ any elements larger than 2 chars? YES
 any elements larger than 3 chars? NO
 ```
 
-## Partition
+## partition
 
 Split a collection in two, the first one with all the elements that returned true applied to the function, the last one with all that returned false.
 
@@ -218,7 +218,7 @@ array(3) {
 }
 ```
 
-## Inject
+## inject
 
 Reduces collection values to a single result. Can have an initial value (after the function) and the function must have as parameters an `memo`, which will store the reduction value and a `value` where each element will be passed as an argument.
 
