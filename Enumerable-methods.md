@@ -2,6 +2,15 @@
 
 The `Enumerable` module is a PHP trait to use with collections like arrays, strongly based on the Ruby's [Enumerable](http://ruby-doc.org/core-2.2.3/Enumerable.html) module. All the samples here are based on the `PHPR Collection` class.
 
+As `Collection` extends PHP's [PHP's ArrayAccess](http://php.net/manual/pt_BR/class.arrayaccess.php), we can access the `Collection` results the same way as regular arrays:
+
+```php
+$col = new PHPR\Collection(["one", "two", "three"]);
+echo $col[0]."\n";
+echo $col[1]."\n";
+echo $col[2]."\n";
+```
+
 ## each
 
 Use it like using `foreach`, but on a functional way.
@@ -83,4 +92,128 @@ Output:
 ```
 Min is one
 Max is two
+```
+
+## Select
+
+Select the collection elements when the function returns true.
+
+```php
+$col = new PHPR\Collection(["one", "two", "three"]);
+$rst = $col->select(function($e) {
+    return strlen($e) > 3;
+});
+var_dump($rst->values());
+```
+
+Output:
+```
+array(1) {
+  [0] =>
+  string(5) "three"
+}
+```
+
+For non-associative arrays, `select` keeps the new collection element order based on 0, different from PHP's `array_filter`:
+
+```php
+// PHP array_filter
+$filtered = array_filter($col->values(), function($e) {
+    return strlen($e) > 3;
+});
+var_dump($filtered);
+```
+Is returned one array with its index held as the same index as the original array, `2`. This can be confusing, because you have an one element array where you can reach the only element using 2! So, `select` delivers no surprises on the collection returned.
+
+## Map
+
+Transform collection elements with a function.
+
+```php
+$col = new PHPR\Collection(["one", "two", "three"]);
+$rst = $col->map(function($e) {
+    return strrev($e);
+});
+var_dump($rst->values());
+```
+
+Output:
+```
+array(3) {
+  [0] =>
+  string(3) "eno"
+  [1] =>
+  string(3) "owt"
+  [2] =>
+  string(5) "eerht"
+}
+```
+
+## All
+
+Check if all collection elements are true, applied to the function.
+
+```php
+$col = new PHPR\Collection(["one", "two", "three"]);
+echo "all elements are larger than 2 chars? ".($col->all(function($e) { return strlen($e) > 2; }) ? "YES" : "NO")."\n";
+echo "all elements are larger than 3 chars? ".($col->all(function($e) { return strlen($e) > 3; }) ? "YES" : "NO")."\n";
+```
+
+Output:
+```
+all elements are larger than 2 chars? YES
+all elements are larger than 3 chars? NO
+```
+
+## Any
+
+Check if any collection element are true, applied to the function.
+
+```php
+$col = new PHPR\Collection(["one", "two", "three"]);
+echo "any elements larger than 2 chars? ".($col->all(function($e) { return strlen($e) > 2; }) ? "YES" : "NO")."\n";
+echo "any elements larger than 3 chars? ".($col->all(function($e) { return strlen($e) > 4; }) ? "YES" : "NO")."\n";
+```
+
+Output:
+```
+any elements larger than 2 chars? YES
+any elements larger than 3 chars? NO
+```
+
+## Partition
+
+Split a collection in two, the first one with all the elements that returned true applied to the function, the last one with all that returned false.
+
+```php
+$col  = new PHPR\Collection([1, 2, 3, 4, 5]);
+$cols = $col->partition(function($e) {
+    return $e % 2 == 0;
+});
+
+echo "even numbers:\n";
+var_dump($cols[0]->values());
+
+echo "odd numbers:\n";
+var_dump($cols[1]->values());
+```
+
+Output:
+```
+even numbers:
+array(2) {
+  [0] =>
+  int(2)
+  [1] =>
+  int(4)
+}
+odd numbers:
+array(3) {
+  [0] =>
+  int(1)
+  [1] =>
+  int(3)
+  [2] =>
+  int(5)
+}
 ```
