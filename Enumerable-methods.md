@@ -255,3 +255,20 @@ Output:
 sum is 15
 sum is 25
 ```
+
+## find
+
+Find the first element where the function returns true.
+
+```php
+$col = new PHPR\Collection(["one", "two", "three"]);
+$rst = $col->find(function($e) {
+    return preg_match('/^t/', $e);
+});
+var_dump($rst);
+```
+
+Output:
+```
+string(3) "two"
+```
