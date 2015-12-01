@@ -272,3 +272,32 @@ Output:
 ```
 string(3) "two"
 ```
+
+## groupBy
+
+Group the collection values based on the returned function value.
+
+```php
+$col = new PHPR\Collection(["one", "two", "three"]);
+var_dump($col->groupBy(function($e) { 
+   return strlen($e); 
+}));
+```
+
+Output:
+```
+array(2) {
+    [3] =>
+    array(2) {
+      [0] =>
+      string(3) "one"
+      [1] =>
+      string(3) "two"
+    }
+    [5] =>
+    array(1) {
+      [0] =>
+      string(5) "three"
+    }
+}
+```
