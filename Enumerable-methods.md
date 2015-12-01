@@ -125,6 +125,28 @@ var_dump($filtered);
 ```
 Is returned one array with its index held as the same index as the original array, `2`. This can be confusing, because you have an one element array where you can reach the only element using 2! So, `select` delivers no surprises on the collection returned.
 
+## reject
+
+Reject the collection elements when the function returns true.
+
+```php
+$col = new PHPR\Collection(["one", "two", "three"]);
+$rst = $col->reject(function($e) {
+    return strlen($e) <= 3;
+});
+var_dump($rst->values());
+```
+
+Output:
+```
+array(1) {
+  [0] =>
+  string(5) "three"
+}
+```
+
+As `select`, for non-associative arrays, `reject` keeps the new collection element order based on 0
+
 ## map
 
 Transform collection elements with a function.
